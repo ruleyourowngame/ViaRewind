@@ -204,7 +204,6 @@ final class EaglerModernPipeline1_8Test {
     @Test
     void titleKeepsHexForCapableClients() throws Exception {
         final String json = title(TEXT);
-        System.out.println("TITLE capable=" + json + " stock=" + title(0));
         assertTrue(json.contains("\"color\":\"#ff8844\""), json);
         assertFalse(title(0).contains("#"));
     }
@@ -240,5 +239,41 @@ final class EaglerModernPipeline1_8Test {
         assertFalse(stock[1].contains("§x"), stock[1]);
         // With the ViaBackwards fork: §x and the whole prefix; with stock ViaBackwards: the stock prefix
         assertTrue(modern[1].equals(stock[1]) || modern[1].startsWith("§x§f§f§a§a§0§1[Champion of Arch] "), modern[1]);
+    }
+
+    @Test
+    void tabListHeaderKeepsHex() throws Exception {
+        final ByteBuf out = send(user(TEXT), ClientboundPackets26_3.TAB_LIST, buf -> {
+            Types.TAG.write(buf, gradient());
+            Types.TAG.write(buf, gradient());
+        });
+        assertEquals(ClientboundPackets1_8.TAB_LIST.getId(), Types.VAR_INT.readPrimitive(out));
+        final String header = Types.STRING.read(out);
+        assertTrue(header.contains("#ff8844"), header);
+    }
+
+    private static String actionBar(final int features) throws Exception {
+        final ByteBuf out = send(user(features), ClientboundPackets26_3.SET_ACTION_BAR_TEXT, buf -> Types.TAG.write(buf, gradient()));
+        assertEquals(ClientboundPackets1_8.CHAT.getId(), Types.VAR_INT.readPrimitive(out));
+        final String json = Types.STRING.read(out);
+        assertEquals(2, out.readByte()); // Action bar
+        return JsonParser.parseString(json).getAsJsonObject().get("text").getAsString();
+    }
+
+    @Test
+    void actionBarBecomesLegacyHex() throws Exception {
+        // 1.10 and older show the action bar as legacy text (ViaBackwards 1.11 -> 1.10)
+        final String modern = actionBar(TEXT);
+        assertTrue(modern.contains("§x§f§f§5§5§5§5") && modern.contains("§y§8§0§1§1§2§2§3§3"), modern);
+        final String stock = actionBar(0);
+        assertFalse(stock.contains("§x") || stock.contains("§y"), stock);
+    }
+
+    @Test
+    void disconnectKeepsHex() throws Exception {
+        final ByteBuf out = send(user(TEXT), ClientboundPackets26_3.DISCONNECT, buf -> Types.TAG.write(buf, gradient()));
+        assertEquals(ClientboundPackets1_8.DISCONNECT.getId(), Types.VAR_INT.readPrimitive(out));
+        final String reason = Types.STRING.read(out);
+        assertTrue(reason.contains("#ffbb33"), reason);
     }
 }
