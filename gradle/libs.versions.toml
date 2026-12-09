@@ -1,5 +1,7 @@
 [versions]
-viaversion = "5.12.0"
+viaversion = "5.12.3-arch.4"
+viabackwards = "5.12.3-arch.1"
+junit = "5.13.4"
 velocity = "3.4.0"
 
 [libraries]
@@ -7,7 +9,9 @@ foojay-resolver-convention-plugin = { module = "org.gradle.toolchains.foojay-res
 classtokenreplacer-plugin = { module = "net.raphimc.class-token-replacer:net.raphimc.class-token-replacer.gradle.plugin", version = "1.1.7" }
 viaproxy = { module = "net.raphimc:ViaProxy", version = "[3.0.0,4.0.0)" }
 viaversion = { module = "com.viaversion:viaversion", version.ref = "viaversion" }
-viabackwards = { module = "com.viaversion:viabackwards", version.ref = "viaversion" }
+viabackwards = { module = "com.viaversion:viabackwards", version.ref = "viabackwards" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junit" }
+junit-launcher = { module = "org.junit.platform:junit-platform-launcher" }
 netty-all = { module = "io.netty:netty-all", version = "4.0.20.Final" }
 guava = { module = "com.google.guava:guava", version = "17.0" }
 velocity-native = { module = "com.velocitypowered:velocity-native", version = "3.4.0-SNAPSHOT" }

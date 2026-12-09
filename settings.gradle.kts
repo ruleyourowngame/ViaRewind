@@ -10,6 +10,7 @@ plugins {
 
 dependencyResolutionManagement {
     repositories {
+        mavenLocal()
         maven("https://repo.viaversion.com")
         maven("https://repo.papermc.io/repository/maven-public")
         maven("https://maven.fabricmc.net")
